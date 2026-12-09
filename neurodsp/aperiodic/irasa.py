@@ -122,7 +122,7 @@ def fit_irasa(freqs, psd_aperiodic):
     ----------
     freqs : 1d array
         Frequency vector, in linear space.
-    psd_aperidic : 1d array
+    psd_aperiodic : 1d array
         Power values, in linear space.
 
     Returns
