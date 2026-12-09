@@ -204,7 +204,7 @@ def sim_modulated_signal(n_seconds, fs, sig_func, sig_params, mod_func, mod_para
         Signal sampling rate, in Hz.
     sig_func : str
         Name of the function to use to simulate the signal.
-    sig_param : dictionary
+    sig_params : dictionary
         Parameters for the signal generation function.
     mod_func : callable
         Name of the function to use to simulate the modulating signal.

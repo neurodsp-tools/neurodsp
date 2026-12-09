@@ -97,12 +97,9 @@ def fit_autocorr(timepoints, autocorrs, fit_function='single_exp', bounds=None):
         Timepoints for the computed autocorrelations, in samples or seconds.
     autocorrs : 1d array
         Autocorrelation values.
-    fs : int, optional
-        Sampling rate of the signal.
-        If provided, timepoints are converted to time values.
-    fit_func : {'single_exp', 'double_exp'}
+    fit_function : {'single_exp', 'double_exp'}, optional, default: 'single_exp'
         Which fitting function to use to fit the autocorrelation results.
-    bounds : tuple of list
+    bounds : tuple of list, optional
         Parameter bounds for fitting.
         Organized as ([min_p1, min_p1, ...], [max_p1, max_p2, ...]).
 
@@ -110,8 +107,8 @@ def fit_autocorr(timepoints, autocorrs, fit_function='single_exp', bounds=None):
     -------
     popts
         Fit parameters. Parameters depend on the fitting function.
-        If `fit_func` is 'single_exp', fit parameters are: tau, scale, offset
-        If `fit_func` is 'douple_exp', fit parameters are: tau1, tau2, scale1, scale2, offset
+        If `fit_function` is 'single_exp', fit parameters are: tau, scale, offset
+        If `fit_function` is 'double_exp', fit parameters are: tau1, tau2, scale1, scale2, offset
         See fit function for more details.
 
     Notes
@@ -195,7 +192,7 @@ def compute_ac_fit(timepoints, *popts, fit_function='single_exp'):
         Time values, in samples or seconds.
     *popts
         Fit parameters.
-    fit_func : {'single_exp', 'double_exp'}
+    fit_function : {'single_exp', 'double_exp'}, optional, default: 'single_exp'
         Which fit function to use to fit the autocorrelation results.
 
     Returns

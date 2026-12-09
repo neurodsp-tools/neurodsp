@@ -52,8 +52,8 @@ def create_samples(n_samples, start_val=0):
 
     Parameters
     ----------
-    n_seconds : float
-        Signal duration, in seconds.
+    n_samples : int
+        End value of the sample indices, which is the number of samples when ``start_val`` is 0.
     start_val : int, optional, default: 0
         Starting value for the samples definition.
 

@@ -101,7 +101,7 @@ def compute_band_ratio(freqs, powers, low_band, high_band, method='mean'):
     method : {'mean', 'median', 'sum'}, optional
         Method to use to compute power across the band.
 
-    Outputs
+    Returns
     -------
     ratio : float
         Band ratio.
