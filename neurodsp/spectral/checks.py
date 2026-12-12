@@ -43,7 +43,8 @@ def check_windowing_settings(fs, window, nperseg, noverlap, fast_len=False):
             assert not fast_len, "Cannot use fast_len if setting length to a defined window."
 
     nperseg = int(nperseg)
-    nperseg = next_fast_len(nperseg)
+    if fast_len:
+        nperseg = next_fast_len(nperseg)
 
     if noverlap is not None:
         noverlap = int(noverlap)
