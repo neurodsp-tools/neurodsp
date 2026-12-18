@@ -35,6 +35,9 @@ def test_create_times():
 
 def test_create_samples():
 
+    assert_equal(create_samples(3, start_val=10), [10, 11, 12])
+    assert_equal(create_samples(3, start_val=-1), [-1, 0, 1])
+
     samples = create_samples(10)
     assert_equal(samples, np.arange(0, 10, 1))
 
