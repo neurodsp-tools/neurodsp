@@ -102,6 +102,17 @@ def test_compute_spectrum_welch(tsig, tsig_sine):
     )
     assert np.all(spectrum[0] == spectrum[1])
 
+def test_compute_spectrum_welch_custom_window_length():
+
+    # A one-second rectangular window should keep the 10 Hz tone in a single bin.
+    fs = 101
+    sig = np.sin(2 * np.pi * 10 * np.arange(4 * fs) / fs)
+    freqs, spectrum = compute_spectrum_welch(sig, fs, window=np.ones(fs), noverlap=0)
+
+    np.testing.assert_allclose(freqs, np.arange(51))
+    assert np.argmax(spectrum) == 10
+    assert np.isclose(spectrum[10], 0.5)
+
 def test_compute_spectrum_wavelet(tsig):
 
     freqs, spectrum = compute_spectrum_wavelet(tsig, FS, freqs=FREQS_ARR, avg_type='mean')

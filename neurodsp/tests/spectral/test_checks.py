@@ -21,6 +21,9 @@ def test_check_windowing_settings():
     assert nperseg == len(window)
     assert noverlap_out == noverlap_in
 
-    # Check next fast len
+    # Only round the requested segment length when fast_len is enabled
+    nperseg, noverlap = check_windowing_settings(FS, 'hann', 101, None)
+    assert nperseg == 101
+
     nperseg, noverlap = check_windowing_settings(FS, 'hann', 101, None, fast_len=True)
     assert nperseg == 105
