@@ -46,3 +46,12 @@ def test_normalize_variance():
     # Check normalizing with specified variance
     out2 = normalize_variance(d1, 2.)
     np.isclose(out2.var(), 2.)
+
+
+def test_constant_signal_normalization():
+
+    for value in (0., 3., -2., 0.1):
+        sig = np.full(10, value)
+        with np.errstate(divide='raise', invalid='raise'):
+            np.testing.assert_array_equal(normalize_variance(sig), sig)
+            np.testing.assert_allclose(normalize_sig(sig, mean=1., variance=2.), 1.)
