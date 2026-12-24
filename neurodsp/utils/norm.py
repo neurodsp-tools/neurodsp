@@ -68,14 +68,10 @@ def normalize_variance(array, variance=1.):
 
     Notes
     -----
-    If the input array is all zeros, this function simply returns the input.
+    A constant signal cannot be rescaled to a positive variance and is returned unchanged.
     """
 
-    # If array is all zero, set to return the same array (can't update variance of 0)
-    if not array.any():
-        out = array
+    if not array.size or np.all(array == array.flat[0]):
+        return array
 
-    else:
-        out = array / array.std() * np.sqrt(variance)
-
-    return out
+    return array / array.std() * np.sqrt(variance)
