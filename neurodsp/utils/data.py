@@ -63,7 +63,7 @@ def create_samples(n_samples, start_val=0):
         Sample indices.
     """
 
-    return np.arange(start_val, n_samples, 1)
+    return np.arange(start_val, start_val + n_samples, 1)
 
 
 def compute_nsamples(n_seconds, fs):
