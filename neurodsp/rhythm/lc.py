@@ -127,7 +127,7 @@ def lagged_coherence_1freq(sig, fs, freq, n_cycles):
     hann_window = hann(n_samps)
 
     # Create the frequency vector, finding the frequency value of interest
-    fft_freqs = np.fft.fftfreq(n_samps, 1 / float(fs))
+    fft_freqs = np.fft.rfftfreq(n_samps, 1 / float(fs))
     fft_freqs_idx = np.argmin(np.abs(fft_freqs - freq))
 
     # Calculate the Fourier coefficients across chunks for the frequency of interest
