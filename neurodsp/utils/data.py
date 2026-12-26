@@ -23,7 +23,13 @@ def create_freqs(freq_start, freq_stop, freq_step=1):
         Frequency indices.
     """
 
-    return np.arange(freq_start, freq_stop + freq_step, freq_step)
+    freqs = np.arange(freq_start, freq_stop + freq_step, freq_step)
+    if freqs.size and (freqs[-1] - freq_stop) * freq_step > 0:
+        if abs(freqs[-1] - freq_stop) <= abs(freq_step) * 1e-10:
+            freqs[-1] = freq_stop
+        else:
+            freqs = freqs[:-1]
+    return freqs
 
 
 def create_times(n_seconds, fs, start_val=0.):
