@@ -1,6 +1,6 @@
 """Tests for neurodsp.sim.combined."""
 
-from pytest import raises
+from pytest import approx, mark, raises
 
 from neurodsp.sim import sim_powerlaw
 from neurodsp.spectral import compute_spectrum
@@ -45,6 +45,21 @@ def test_sim_peak_oscillation():
     _, powers = compute_spectrum(sig, FS)
 
     assert abs(np.argmax(powers-powers_ap) - FREQ1) < 5
+
+@mark.parametrize('n_samples', [63, 64])
+def test_sim_peak_oscillation_frequency_bins(n_samples, monkeypatch):
+
+    # A one-second input has 1 Hz FFT bins, even when it has no Nyquist bin.
+    fs = n_samples
+    times = np.arange(n_samples) / fs
+    sig_ap = np.cos(2 * np.pi * 2 * times) + np.cos(2 * np.pi * 7 * times)
+    monkeypatch.setattr(np.random, 'rand', lambda: 0.)
+
+    sig = sim_peak_oscillation(sig_ap, fs, freq=7., bw=0.025, height=1.)
+    power = np.abs(np.fft.rfft(sig)) ** 2
+
+    # Compare with the unboosted 2 Hz bin to cancel the output normalization.
+    assert power[7] / power[2] == approx(10.)
 
 def test_sim_combined_peak():
 

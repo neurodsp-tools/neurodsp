@@ -134,7 +134,7 @@ def sim_peak_oscillation(sig_ap, fs, freq, bw, height):
     sig_ap_hat = np.fft.fft(sig_ap)[0:(sig_len // 2 + 1)]
 
     # Create the corresponding frequency vector, which is used to create the cosines to sum
-    freqs = np.linspace(0, fs / 2, num=sig_len // 2 + 1, endpoint=True)
+    freqs = np.fft.rfftfreq(sig_len, d=1 / fs)
 
     # Compute the periodic signal
     sig_periodic = np.zeros(sig_len)
