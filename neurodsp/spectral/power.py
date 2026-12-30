@@ -74,7 +74,7 @@ def compute_spectrum(sig, fs, method='welch', **kwargs):
 
 SPECTRUM_INPUTS = {
     'wavelet' : ['freqs', 'avg_type', 'n_cycles', 'scaling', 'norm'],
-    'fft' : ['window', 'f_range'],
+    'fft' : ['window', 'nfft', 'f_range'],
     'welch' : ['avg_type', 'window', 'nperseg', 'noverlap', \
                'nfft', 'fast_len', 'f_range'],
     'medfilt' : ['filt_len', 'f_range'],
