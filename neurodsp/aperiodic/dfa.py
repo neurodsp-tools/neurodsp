@@ -74,7 +74,7 @@ def compute_fluctuations(sig, fs, n_scales=10, min_scale=0.01, max_scale=1.0, de
 
     >>> from neurodsp.sim import sim_powerlaw
     >>> sig = sim_powerlaw(n_seconds=10, fs=500, exponent=-1)
-    >>> t_scales, flucts, hurst_exp = compute_fluctuations(sig, fs=500)
+    >>> t_scales, flucts, hurst_exp = compute_fluctuations(sig, fs=500, method='rs')
     """
 
     check_param_options(method, 'method', ['dfa', 'rs'])
@@ -128,14 +128,12 @@ def compute_rescaled_range(sig, win_len):
     .. [1] https://en.wikipedia.org/wiki/Rescaled_range
     """
 
-    # Demean signal
-    sig = sig - np.mean(sig)
+    # Split the signal into segments, and demean each segment
+    segments = split_signal(sig, win_len).T
+    segments = segments - np.mean(segments, axis=0)
 
-    # Calculate cumulative sum of the signal & split the signal into segments
-    segments = split_signal(np.cumsum(sig), win_len).T
-
-    # Calculate rescaled range as range divided by standard deviation (of non-cumulative signal)
-    rs_win = np.ptp(segments, axis=0) / np.std(split_signal(sig, win_len).T, axis=0)
+    # Calculate rescaled range as range of the cumulative sum divided by standard deviation
+    rs_win = np.ptp(np.cumsum(segments, axis=0), axis=0) / np.std(segments, axis=0)
 
     # Take the mean across windows
     rs = np.mean(rs_win)
